@@ -17,6 +17,10 @@ Or copy [`skills/botifiy-whatsapp-api`](skills/botifiy-whatsapp-api) into your a
 
 Then ask your assistant things like "add WhatsApp order notifications with Botifiy" or "verify Botifiy webhook signatures in my Express app".
 
+## Prefer to act from the chat?
+
+The [Botifiy MCP server](https://github.com/botifiy/mcp) lets Claude, Cursor and VS Code link numbers, send messages and manage webhooks for you: `npx -y @botifiy/mcp`, or the hosted server at `https://panel.botifiy.com/mcp`. See [the MCP docs](https://botifiy.com/whatsapp-api/docs/mcp).
+
 ## Run the examples
 
 You need a Botifiy API key and a linked WhatsApp number (an instance). There is no self-serve sign-up: [message us on WhatsApp](https://wa.me/201098169094?text=Hi%2C%20I%27d%20like%20to%20try%20Botifiy%20API%20free%20for%203%20days%20%28from%20page%3A%20github%20whatsapp-api%29) to start the free 3-day trial.

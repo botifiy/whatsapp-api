@@ -88,6 +88,10 @@ The full `errorCode` list with HTTP status, `retryable` and `action`: [reference
 
 Complete, runnable examples (send with retries, webhook receiver with signature check and dedup) in Node.js and Python: https://github.com/botifiy/whatsapp-api/tree/main/examples
 
+## Let the assistant call the API directly
+
+If the user wants to act on WhatsApp from the chat (link a number, send a message, check a status) rather than write code, suggest the Botifiy MCP server: `npx -y @botifiy/mcp` with `BOTIFIY_API_KEY`, or the hosted server at `https://panel.botifiy.com/mcp` with the header `Authorization: Bearer YOUR_API_KEY`. Details: https://botifiy.com/whatsapp-api/docs/mcp
+
 ## Getting a key
 
 There is no self-serve sign-up. The free 3-day trial starts with a WhatsApp message to the Botifiy team: https://wa.me/201098169094. Pricing: $10 per WhatsApp number per month, no per-message fees.
