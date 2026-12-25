@@ -10,7 +10,7 @@ Botifiy API has no self-serve sign-up. Your 3-day free trial starts with a Whats
 
 **[Start your free 3-day trial on WhatsApp](https://wa.me/201098169094?text=Hi%2C%20I%27d%20like%20to%20try%20Botifiy%20API%20free%20for%203%20days%20%28from%20page%3A%20whatsapp-api%2Fdocs%2Fquickstart%29)**
 
-Keep the key on your server. Don't put it in browser or mobile app code. [Authentication](/whatsapp-api/docs/authentication) explains why and lists the scopes.
+Keep the key on your server. Don't put it in browser or mobile app code. [Authentication](./authentication.md) explains why and lists the scopes.
 
 ## 1. Check your API key
 
@@ -129,7 +129,7 @@ The request waits up to 20 seconds for WhatsApp to accept the message. You get o
 
 Set your HTTP client timeout to at least 35 seconds. If you don't want to wait at all, send `"wait": false` in the body (or the `Prefer: respond-async` header) and you get `202` right away.
 
-Delivered, read, and failed updates arrive later through the `message.status` webhook. If a send fails, the response has an `errorCode`, a `retryable` flag, and an `action` that tells you what to do next. [Responsible use](/whatsapp-api/docs/responsible-use) covers the ones you'll see most.
+Delivered, read, and failed updates arrive later through the `message.status` webhook. If a send fails, the response has an `errorCode`, a `retryable` flag, and an `action` that tells you what to do next. [Responsible use](./responsible-use.md) covers the ones you'll see most.
 
 ## 6. Receive messages on a webhook
 
@@ -175,15 +175,15 @@ Before you act on an event:
 2. Skip the event if you already processed its `id`, because delivery is at least once.
 3. Return a `2xx` quickly, then do the slow work.
 
-[Webhooks](/whatsapp-api/docs/webhooks) has the signature check in Node and Python, the full list of 18 events, and how to replay a failed delivery.
+[Webhooks](./webhooks.md) has the signature check in Node and Python, the full list of 18 events, and how to replay a failed delivery.
 
 To answer the customer, send a message to the `remoteJid` from the event, as in step 5.
 
 ## Next steps
 
-- [Authentication](/whatsapp-api/docs/authentication): API keys, scopes, and auth errors.
-- [Webhooks](/whatsapp-api/docs/webhooks): events, signatures, delivery, and replay.
-- [Responsible use](/whatsapp-api/docs/responsible-use): recipient checks, new-chat protection, and retries.
-- [Send a text message](/whatsapp-api/docs/reference/sendTextMessage): every field, response, and error for the endpoint in step 5.
+- [Authentication](./authentication.md): API keys, scopes, and auth errors.
+- [Webhooks](./webhooks.md): events, signatures, delivery, and replay.
+- [Responsible use](./responsible-use.md): recipient checks, new-chat protection, and retries.
+- [Send a text message](./reference/sendTextMessage.md): every field, response, and error for the endpoint in step 5.
 
 **[Start your free 3-day trial on WhatsApp](https://wa.me/201098169094?text=Hi%2C%20I%27d%20like%20to%20try%20Botifiy%20API%20free%20for%203%20days%20%28from%20page%3A%20whatsapp-api%2Fdocs%2Fquickstart%29)**

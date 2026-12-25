@@ -293,8 +293,8 @@ Message content is deleted automatically about a day after processing. Don't use
 
 ## Next steps
 
-- [Quickstart](/whatsapp-api/docs/quickstart): connect a number and receive your first event.
-- [Authentication](/whatsapp-api/docs/authentication): the `webhooks:read`, `webhooks:write`, and `webhooks:replay` scopes.
-- [Responsible use](/whatsapp-api/docs/responsible-use): what `reachout.protection.update` means for your number.
+- [Quickstart](./quickstart.md): connect a number and receive your first event.
+- [Authentication](./authentication.md): the `webhooks:read`, `webhooks:write`, and `webhooks:replay` scopes.
+- [Responsible use](./responsible-use.md): what `reachout.protection.update` means for your number.
 
 **[Start your free 3-day trial on WhatsApp](https://wa.me/201098169094?text=Hi%2C%20I%27d%20like%20to%20try%20Botifiy%20API%20free%20for%203%20days%20%28from%20page%3A%20whatsapp-api%2Fdocs%2Fwebhooks%29)**

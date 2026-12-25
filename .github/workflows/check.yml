@@ -24,6 +24,8 @@ jobs:
           python-version: '3.12'
       - name: Skill references match the live docs
         run: node scripts/sync.mjs --check
+      - name: Every link in the skill opens outside botifiy.com
+        run: node scripts/check-links.mjs
       - name: SKILL.md has the required front matter and its links resolve
         run: |
           head -5 skills/botifiy-whatsapp-api/SKILL.md | grep -q '^name: botifiy-whatsapp-api$'

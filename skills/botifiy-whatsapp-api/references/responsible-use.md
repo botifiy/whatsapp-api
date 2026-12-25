@@ -96,7 +96,7 @@ If the number is logged out, disconnected, or needs a new QR scan, sends fail wi
 
 ## Keep your keys safe
 
-Call Botifiy only from your backend. Never ship the API key in browser or mobile app code, and keep the key and your webhook secrets out of logs. See [Authentication](/whatsapp-api/docs/authentication).
+Call Botifiy only from your backend. Never ship the API key in browser or mobile app code, and keep the key and your webhook secrets out of logs. See [Authentication](./authentication.md).
 
 ## Store what you need
 
@@ -104,8 +104,8 @@ Message content is deleted automatically about a day after processing. Don't use
 
 ## Next steps
 
-- [Webhooks](/whatsapp-api/docs/webhooks): subscribe to `reachout.protection.update`, `connection.update`, and `message.status`.
-- [Send a text message](/whatsapp-api/docs/reference/sendTextMessage): every error the send endpoint can return.
-- [Quickstart](/whatsapp-api/docs/quickstart): connect a number and send your first message.
+- [Webhooks](./webhooks.md): subscribe to `reachout.protection.update`, `connection.update`, and `message.status`.
+- [Send a text message](./reference/sendTextMessage.md): every error the send endpoint can return.
+- [Quickstart](./quickstart.md): connect a number and send your first message.
 
 **[Start your free 3-day trial on WhatsApp](https://wa.me/201098169094?text=Hi%2C%20I%27d%20like%20to%20try%20Botifiy%20API%20free%20for%203%20days%20%28from%20page%3A%20whatsapp-api%2Fdocs%2Fresponsible-use%29)**

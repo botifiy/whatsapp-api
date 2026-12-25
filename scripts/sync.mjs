@@ -31,16 +31,30 @@ files.set('index.md', index)
 const pages = [...new Set([...index.matchAll(/https:\/\/botifiy\.com\/whatsapp-api\/docs\/[A-Za-z0-9/_-]+\.md/g)].map((m) => m[0]))]
 for (const url of pages) files.set(localPath(url), await get(url))
 
+const relativeTo = (from, target) => {
+  const rel = relative(dirname(from), target)
+  return rel.startsWith('.') ? rel : `./${rel}`
+}
+
 // Link every docs .md URL to the local copy, relative to the file that links it.
+// Site links without a domain (](/whatsapp-api/...)) don't open outside botifiy.com: a docs page becomes its
+// local copy when the skill has one, and anything else becomes a full https://botifiy.com URL.
 for (const [path, text] of files) {
   files.set(
     path,
-    text.replace(/https:\/\/botifiy\.com\/whatsapp-api\/docs(\.md|\/[A-Za-z0-9/_-]+\.md)/g, (url) => {
-      const target = localPath(url)
-      if (!files.has(target)) return url
-      const rel = relative(dirname(path), target)
-      return rel.startsWith('.') ? rel : `./${rel}`
-    }),
+    text
+      .replace(/https:\/\/botifiy\.com\/whatsapp-api\/docs(\.md|\/[A-Za-z0-9/_-]+\.md)/g, (url) => {
+        const target = localPath(url)
+        return files.has(target) ? relativeTo(path, target) : url
+      })
+      .replace(/\]\((\/[^)\s#]*)(#[^)\s]*)?\)/g, (_, href, anchor = '') => {
+        const docs = /^\/whatsapp-api\/docs(\/[A-Za-z0-9/_-]+)?\/?$/.exec(href)
+        if (docs) {
+          const target = localPath(`${DOCS}${docs[1] ?? ''}.md`)
+          if (files.has(target)) return `](${relativeTo(path, target)}${anchor})`
+        }
+        return `](https://botifiy.com${href}${anchor})`
+      }),
   )
 }
 

@@ -23,7 +23,7 @@ Call Botifiy from your backend, a serverless function, or trusted automation cod
 
 - Store the key and your webhook signing secrets as secrets, not in source code.
 - Keep both out of your logs.
-- Webhook endpoints should also live on your backend. See [Webhooks](/whatsapp-api/docs/webhooks).
+- Webhook endpoints should also live on your backend. See [Webhooks](./webhooks.md).
 
 ## Check which key you're using
 
@@ -52,7 +52,7 @@ Each endpoint requires one scope. If your key doesn't have it, the request fails
 | `webhooks:replay` | Replay a failed webhook event |
 | `quotas:read` | Read your account and instance limits |
 
-Each endpoint's [reference page](/whatsapp-api/docs/reference/sendTextMessage) shows the scope it needs.
+Each endpoint's [reference page](./reference/sendTextMessage.md) shows the scope it needs.
 
 ## Authentication errors
 
@@ -69,8 +69,8 @@ Don't retry `401` or `403` responses as they are. Fix the key, the scope, or the
 
 ## Next steps
 
-- [Quickstart](/whatsapp-api/docs/quickstart): connect a number and send your first message.
-- [Webhooks](/whatsapp-api/docs/webhooks): verify signed events from Botifiy.
-- [Responsible use](/whatsapp-api/docs/responsible-use): retries, recipient checks, and new-chat protection.
+- [Quickstart](./quickstart.md): connect a number and send your first message.
+- [Webhooks](./webhooks.md): verify signed events from Botifiy.
+- [Responsible use](./responsible-use.md): retries, recipient checks, and new-chat protection.
 
 **[Start your free 3-day trial on WhatsApp](https://wa.me/201098169094?text=Hi%2C%20I%27d%20like%20to%20try%20Botifiy%20API%20free%20for%203%20days%20%28from%20page%3A%20whatsapp-api%2Fdocs%2Fauthentication%29)**
