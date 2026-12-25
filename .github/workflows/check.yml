@@ -1,0 +1,41 @@
+name: Check
+
+on:
+  pull_request:
+  push:
+    branches: ['**']
+  schedule:
+    - cron: '0 6 * * 1' # every Monday: catches docs changes on botifiy.com
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Skill references match the live docs
+        run: node scripts/sync.mjs --check
+      - name: SKILL.md has the required front matter and its links resolve
+        run: |
+          head -5 skills/botifiy-whatsapp-api/SKILL.md | grep -q '^name: botifiy-whatsapp-api$'
+          head -5 skills/botifiy-whatsapp-api/SKILL.md | grep -q '^description: '
+          for f in $(grep -o 'references/[A-Za-z/]*\.md' skills/botifiy-whatsapp-api/SKILL.md | sort -u); do
+            test -f "skills/botifiy-whatsapp-api/$f" || { echo "missing $f"; exit 1; }
+          done
+      - name: Examples parse
+        run: |
+          node --check examples/node/send-message.mjs
+          node --check examples/node/webhook-server.mjs
+          python -m py_compile examples/python/send_message.py examples/python/webhook_server.py
+      - name: No secrets
+        run: |
+          ! grep -rnE 'btf_[A-Za-z0-9]{20,}|BEGIN [A-Z ]*PRIVATE KEY' --exclude-dir=.git .
