@@ -17,6 +17,7 @@ Botifiy API is unofficial. It isn't affiliated with Meta or WhatsApp.
 - [Authentication](./authentication.md): Authenticate Botifiy API requests with the x-api-key header. Scopes, where to keep your key, and what 401, 403 and 429 mean.
 - [Webhooks](./webhooks.md): Receive WhatsApp messages and status updates on your webhook. The 18 events, the envelope, HMAC signature checks, and replay.
 - [Responsible use](./responsible-use.md): How Botifiy API checks recipients, pauses new chats when WhatsApp restricts a number, and how to handle retries and errors safely.
+- [MCP server and agent skill](./mcp.md): Connect Claude, Cursor or VS Code to WhatsApp with the Botifiy MCP server: link a number, send messages and set up webhooks by asking in plain language.
 - [Limits](./limits.md)
 - [Error codes](./errors.md)
 
