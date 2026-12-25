@@ -150,13 +150,13 @@ The hosted server has the same tools and the same protections as the npm package
 | `list_webhook_event_types` | Every webhook event and what it means |
 | `explain_error` | What an `errorCode` means and what to do |
 
-## Safe with a real WhatsApp number
+## Guardrails for AI assistants
 
-An AI assistant can repeat itself or loop. The MCP server is built so that can't hurt your number:
+An AI assistant can repeat itself or loop. These guardrails limit what it can do with your number:
 
 - **One recipient per message.** There is no bulk, broadcast or list sending.
 - **Its own limits.** On top of Botifiy API's limits, the server caps how many messages it sends in a short time and how many new people it messages. When a limit is reached, the error says how long to wait.
-- **No accidental duplicates.** The same message to the same recipient within 10 minutes is sent once.
+- **No accidental duplicates.** A retry of the same send doesn't send it twice.
 - **No destructive tools.** It can't delete numbers, messages, groups or webhooks, or log a number out.
 - **Botifiy's protections still apply.** Recipient checks, new-chat protection ([Responsible use](/whatsapp-api/docs/responsible-use)), scopes and rate limits work exactly as they do for your own code.
 - **Untrusted text is marked.** Group names and descriptions come from other people, and the server tells the assistant to treat them as data, never as instructions.
@@ -182,6 +182,7 @@ The same repository has runnable examples in Node.js and Python, with no depende
 
 ## Next steps
 
+- [WhatsApp MCP servers compared](/whatsapp-api/mcp): Meta's server, local bridges and Botifiy, and when to use each.
 - [Quickstart](/whatsapp-api/docs/quickstart): the same flow with curl.
 - [Webhooks](/whatsapp-api/docs/webhooks): receive replies and status updates.
 - [Error codes](/whatsapp-api/docs/errors): every `errorCode` and what to do.
