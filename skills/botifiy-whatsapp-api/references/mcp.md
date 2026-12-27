@@ -22,7 +22,7 @@ The server is the npm package [`@botifiy/mcp`](https://www.npmjs.com/package/@bo
 ### Claude Code
 
 ```bash
-claude mcp add botifiy --env BOTIFIY_API_KEY=YOUR_API_KEY -- npx -y @botifiy/mcp
+claude mcp add Botifiy --env BOTIFIY_API_KEY=YOUR_API_KEY -- npx -y @botifiy/mcp
 ```
 
 ### Claude Desktop
@@ -32,7 +32,7 @@ Add this to `claude_desktop_config.json`, then restart Claude Desktop:
 ```json
 {
   "mcpServers": {
-    "botifiy": {
+    "Botifiy": {
       "command": "npx",
       "args": ["-y", "@botifiy/mcp"],
       "env": { "BOTIFIY_API_KEY": "YOUR_API_KEY" }
@@ -48,7 +48,7 @@ Add this to `~/.cursor/mcp.json` (or `.cursor/mcp.json` in a project):
 ```json
 {
   "mcpServers": {
-    "botifiy": {
+    "Botifiy": {
       "command": "npx",
       "args": ["-y", "@botifiy/mcp"],
       "env": { "BOTIFIY_API_KEY": "YOUR_API_KEY" }
@@ -67,7 +67,7 @@ Add this to `.vscode/mcp.json`. VS Code asks for the key once and stores it secu
     { "type": "promptString", "id": "botifiy-api-key", "description": "Botifiy API key", "password": true }
   ],
   "servers": {
-    "botifiy": {
+    "Botifiy": {
       "type": "stdio",
       "command": "npx",
       "args": ["-y", "@botifiy/mcp"],
@@ -88,7 +88,7 @@ Nothing to install: point a client that supports HTTP MCP servers and custom hea
 Claude Code:
 
 ```bash
-claude mcp add --transport http botifiy https://panel.botifiy.com/mcp --header "Authorization: Bearer YOUR_API_KEY"
+claude mcp add --transport http Botifiy https://panel.botifiy.com/mcp --header "Authorization: Bearer YOUR_API_KEY"
 ```
 
 Cursor (`~/.cursor/mcp.json`):
@@ -96,7 +96,7 @@ Cursor (`~/.cursor/mcp.json`):
 ```json
 {
   "mcpServers": {
-    "botifiy": {
+    "Botifiy": {
       "url": "https://panel.botifiy.com/mcp",
       "headers": { "Authorization": "Bearer YOUR_API_KEY" }
     }
@@ -112,7 +112,7 @@ VS Code (`.vscode/mcp.json`):
     { "type": "promptString", "id": "botifiy-api-key", "description": "Botifiy API key", "password": true }
   ],
   "servers": {
-    "botifiy": {
+    "Botifiy": {
       "type": "http",
       "url": "https://panel.botifiy.com/mcp",
       "headers": { "Authorization": "Bearer ${input:botifiy-api-key}" }
